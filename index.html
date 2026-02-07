@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>M&M Phone Store - Phones, Tablets & Accessories</title>
+    <meta name="description" content="Buy phones, tablets, iPads, and accessories at best prices. 1,900+ products available.">
+    <meta name="theme-color" content="#131921">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <!-- Store Info at Top -->
+            <div class="store-info-top">
+                <h1 class="store-title">Malcom and Markson Phone Store</h1>
+                <div class="store-details-row">
+                    <span class="store-info-item"><i class="fas fa-map-marker-alt"></i> Located in Uganda and Dubai</span>
+                    <span class="store-info-item"><i class="fas fa-mobile-alt"></i> Deals in all phone brands, accessories and other gadgets</span>
+                </div>
+            </div>
+            
+            <div class="header-top">
+                <div class="logo-container">
+                    <div class="logo-img" id="logoDisplay">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <a href="index.html" class="logo">M&M Store</a>
+                        <div class="slogan">Best Prices Guaranteed</div>
+                    </div>
+                </div>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search products...">
+                    <button class="search-btn" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" onclick="window.location.href='customer-account.html'">
+                        <i class="fas fa-user"></i>
+                        <span class="hide-mobile">Account</span>
+                    </button>
+                    <button class="header-btn" onclick="window.location.href='admin.html'">
+                        <i class="fas fa-user-shield"></i>
+                        <span class="hide-mobile">Admin</span>
+                    </button>
+                    <button class="header-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation Bar with Dropdowns -->
+            <nav class="nav-bar">
+                <div class="nav-content">
+                    <div class="nav-item">
+                        <label class="nav-label">Category</label>
+                        <select class="nav-select" id="categoryFilter" onchange="filterProducts()">
+                            <option value="all">All Products (2912)</option>
+                            <option value="accessories">Accessories (1500+)</option>
+                            <option value="smartwatch">Smart Watches (200)</option>
+                            <option value="button_phone">Button Phones (200)</option>
+                            <option value="kids_tablet">Kids Tablets (150)</option>
+                            <option value="tablet">Tablets (100)</option>
+                            <option value="android_tv">Android TV (100)</option>
+                            <option value="samsung">Samsung (99)</option>
+                            <option value="redmi">Redmi (65)</option>
+                            <option value="pixel">Google Pixel (63)</option>
+                            <option value="japanese">Japanese Phones (62)</option>
+                            <option value="ipad">iPads (50)</option>
+                            <option value="iphone">iPhone (42)</option>
+                            <option value="huawei">Huawei (35)</option>
+                            <option value="xiaomi">Xiaomi (31)</option>
+                            <option value="vivo">Vivo (29)</option>
+                            <option value="realme">Realme (28)</option>
+                            <option value="oneplus">OnePlus (23)</option>
+                            <option value="oppo">Oppo (21)</option>
+                            <option value="sony">Sony (21)</option>
+                            <option value="aquos">Aquos (16)</option>
+                            <option value="arrows">Arrows (12)</option>
+                            <option value="other">Other (53)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <label class="nav-label">Subcategory</label>
+                        <select class="nav-select" id="subCategoryFilter" onchange="filterProducts()">
+                            <option value="all">All Items</option>
+                            <option value="Screen Protectors">Screen Protectors (200)</option>
+                            <option value="Phone Covers">Phone Covers (200)</option>
+                            <option value="Chargers">Chargers (200)</option>
+                            <option value="Headsets">Headsets (200)</option>
+                            <option value="USB">USB/Flash/SD Cards (200)</option>
+                            <option value="Phone Batteries">Phone Batteries (100)</option>
+                            <option value="Spare Parts">Spare Parts/Flex (100)</option>
+                            <option value="Cables">USB Cables (50)</option>
+                            <option value="Power Banks">Power Banks (50)</option>
+                            <option value="Phone Holders">Phone Holders (30)</option>
+                            <option value="Audio Accessories">Audio Accessories (30)</option>
+                            <option value="Card Readers">Card Readers (20)</option>
+                            <option value="Stylus Pens">Stylus Pens (20)</option>
+                            <option value="Cleaning Kits">Cleaning Kits (20)</option>
+                            <option value="Photography">Selfie Sticks/Tripods (20)</option>
+                            <option value="Waterproof Cases">Waterproof Cases (20)</option>
+                            <option value="Phone Grips">Phone Grips (20)</option>
+                            <option value="Car Chargers">Car Chargers (20)</option>
+                            <option value="Kids Tablets">Kids Tablets (150)</option>
+                            <option value="Smart Watches - Original">Original Watches (100)</option>
+                            <option value="Smart Watches - Clone">Clone Watches (100)</option>
+                            <option value="Android TV">TV Boxes & Sticks (100)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <label class="nav-label">Price (UGX)</label>
+                        <select class="nav-select" id="priceFilter" onchange="filterProducts()">
+                            <option value="all">All Prices</option>
+                            <option value="0-100000">Under 100K</option>
+                            <option value="100000-500000">100K - 500K</option>
+                            <option value="500000-1000000">500K - 1M</option>
+                            <option value="1000000-2000000">1M - 2M</option>
+                            <option value="2000000-5000000">2M - 5M</option>
+                            <option value="5000000-999999999">Above 5M</option>
+                        </select>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <label class="nav-label">Price (USD)</label>
+                        <select class="nav-select" id="priceFilterUSD" onchange="filterProducts()">
+                            <option value="all">All Prices</option>
+                            <option value="0-50">Under $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-200">$100 - $200</option>
+                            <option value="200-500">$200 - $500</option>
+                            <option value="500-1000">$500 - $1000</option>
+                            <option value="1000-999999">Above $1000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <label class="nav-label">Price (AED)</label>
+                        <select class="nav-select" id="priceFilterAED" onchange="filterProducts()">
+                            <option value="all">All Prices</option>
+                            <option value="0-200">Under 200 AED</option>
+                            <option value="200-500">200 - 500 AED</option>
+                            <option value="500-1000">500 - 1000 AED</option>
+                            <option value="1000-2000">1000 - 2000 AED</option>
+                            <option value="2000-5000">2000 - 5000 AED</option>
+                            <option value="5000-999999">Above 5000 AED</option>
+                        </select>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <label class="nav-label">Sort By</label>
+                        <select class="nav-select" id="sortFilter" onchange="filterProducts()">
+                            <option value="all">All Products</option>
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="rating">Top Rated</option>
+                            <option value="name-az">Name: A to Z</option>
+                            <option value="name-za">Name: Z to A</option>
+                        </select>
+                    </div>
+                    
+                    <button class="nav-btn" onclick="toggleView()">
+                        <i class="fas fa-th" id="viewIcon"></i>
+                    </button>
+                    
+                    <button class="nav-btn" onclick="window.location.href='all-products.html'">
+                        <i class="fas fa-table"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Products Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i>
+                    Featured Products
+                </h2>
+                <div class="results-info">
+                    <span id="resultsCount">Loading products...</span>
+                </div>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be generated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0 UGX</span>
+            </div>
+            <button class="btn btn-whatsapp btn-block" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i>
+                Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/256705006440" class="whatsapp-link" target="_blank">+256 705 006 440</a></p>
+                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/971523605973" class="whatsapp-link" target="_blank">+971 52 360 5973</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="all-products.html">All Products</a></li>
+                    <li><a href="admin.html">Admin Panel</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Malcom and Markson Phone Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

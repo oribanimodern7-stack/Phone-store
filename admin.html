@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - M&M Phone Store</title>
+    <meta name="theme-color" content="#131921">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .admin-nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-nav-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .admin-nav-home {
+            background: #232f3e;
+        }
+        
+        .admin-nav-home:hover {
+            background: #131921;
+        }
+        
+        .admin-nav-store {
+            background: #ff9900;
+        }
+        
+        .admin-nav-store:hover {
+            background: #e88b00;
+        }
+        
+        .admin-nav-customers {
+            background: #2196f3;
+        }
+        
+        .admin-nav-customers:hover {
+            background: #1976d2;
+        }
+        
+        .admin-nav-products {
+            background: #4caf50;
+        }
+        
+        .admin-nav-products:hover {
+            background: #45a049;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-nav-buttons {
+                flex-direction: column;
+            }
+            
+            .admin-nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .admin-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .admin-tab {
+            padding: 12px 25px;
+            border: none;
+            background: #f0f0f0;
+            color: var(--text-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .admin-tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .admin-tab.active {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .admin-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .admin-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .btn-admin {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-admin-primary {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-admin-primary:hover {
+            background: var(--accent-hover);
+        }
+        
+        .btn-admin-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-admin-danger:hover {
+            background: #d32f2f;
+        }
+        
+        .btn-admin-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-admin-success:hover {
+            background: #45a049;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .stat-card .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .stat-icon {
+            font-size: 40px;
+            opacity: 0.3;
+            float: right;
+        }
+        
+        .product-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .product-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        
+        .product-item-info {
+            flex: 1;
+        }
+        
+        .product-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .product-item-details {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .product-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .logo-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .logo-upload-area:hover {
+            border-color: var(--accent-color);
+            background: #f8f8f8;
+        }
+        
+        .logo-preview {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+        }
+        
+        .logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .alert-danger {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .admin-tab {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-item-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-lock" style="font-size: 48px; color: var(--accent-color); margin-bottom: 20px;"></i>
+                <h2>Admin Login</h2>
+                <p>Enter password to access admin panel</p>
+            </div>
+            <form id="loginForm" onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="adminPassword" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="btn-admin btn-admin-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="loginError" class="alert alert-danger" style="display: none; margin-top: 15px;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div>Incorrect password. Please try again.</div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 12px;">
+                    <strong>Default Password:</strong> admin123<br>
+                    <em>Change this in admin.js for security</em>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-container" id="adminContainer" style="display: none;">
+        <!-- Navigation Buttons -->
+        <div class="admin-nav-buttons">
+            <a href="index.html" class="admin-nav-btn admin-nav-home">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="index.html" class="admin-nav-btn admin-nav-store">
+                <i class="fas fa-store"></i> View Store
+            </a>
+            <a href="customer-account.html" class="admin-nav-btn admin-nav-customers">
+                <i class="fas fa-users"></i> Customer Accounts
+            </a>
+            <a href="all-products.html" class="admin-nav-btn admin-nav-products">
+                <i class="fas fa-table"></i> All Products
+            </a>
+        </div>
+        
+        <div class="admin-header">
+            <h1><i class="fas fa-user-shield"></i> Admin Panel</h1>
+            <p>Manage your store products, stock, and settings</p>
+            <button class="btn-admin btn-admin-danger" onclick="adminLogout()" style="position: absolute; top: 20px; right: 20px;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+        
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('dashboard')">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </button>
+            <button class="admin-tab" onclick="switchTab('products')">
+                <i class="fas fa-box"></i> Manage Products
+            </button>
+            <button class="admin-tab" onclick="switchTab('add-product')">
+                <i class="fas fa-plus-circle"></i> Add Product
+            </button>
+            <button class="admin-tab" onclick="switchTab('stock')">
+                <i class="fas fa-warehouse"></i> Stock Management
+            </button>
+            <button class="admin-tab" onclick="switchTab('change-password')">
+                <i class="fas fa-key"></i> Change Password
+            </button>
+            <button class="admin-tab" onclick="switchTab('delivery-settings')">
+                <i class="fas fa-truck"></i> Delivery Settings
+            </button>
+            <button class="admin-tab" onclick="switchTab('logo')">
+                <i class="fas fa-image"></i> Logo Settings
+            </button>
+            <button class="admin-tab" onclick="switchTab('import-export')">
+                <i class="fas fa-file-import"></i> Import/Export
+            </button>
+            <button class="admin-tab" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i> Back to Store
+            </button>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="admin-section active">
+            <h2><i class="fas fa-chart-line"></i> Dashboard Overview</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-box stat-icon"></i>
+                    <h3>Total Products</h3>
+                    <div class="stat-value" id="totalProducts">0</div>
+                    <p>Products in catalog</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle stat-icon"></i>
+                    <h3>In Stock</h3>
+                    <div class="stat-value" id="inStockProducts">0</div>
+                    <p>Available products</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-triangle stat-icon"></i>
+                    <h3>Out of Stock</h3>
+                    <div class="stat-value" id="outOfStockProducts">0</div>
+                    <p>Need restocking</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tags stat-icon"></i>
+                    <h3>Categories</h3>
+                    <div class="stat-value" id="totalCategories">0</div>
+                    <p>Product categories</p>
+                </div>
+            </div>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Welcome to Admin Panel!</strong><br>
+                    Manage your products, update stock levels, and customize your store settings from here.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Manage Products Section -->
+        <div id="products" class="admin-section">
+            <h2><i class="fas fa-box"></i> Manage Products</h2>
+            
+            <div class="form-group">
+                <input type="text" class="form-control" id="productSearch" placeholder="Search products..." onkeyup="searchAdminProducts()">
+            </div>
+            
+            <div class="product-list" id="productList">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Add Product Section -->
+        <div id="add-product" class="admin-section">
+            <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+            
+            <form id="addProductForm" onsubmit="addProduct(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Product Name *</label>
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Brand *</label>
+                        <input type="text" class="form-control" name="brand" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select class="form-control" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="smartwatch">Smart Watches</option>
+                            <option value="kids_tablet">Kids Tablets</option>
+                            <option value="android_tv">Android TV Boxes/Sticks</option>
+                            <option value="button_phone">Button Phones</option>
+                            <option value="tablet">Tablets</option>
+                            <option value="ipad">iPads</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="iphone">iPhone</option>
+                            <option value="redmi">Redmi</option>
+                            <option value="xiaomi">Xiaomi</option>
+                            <option value="pixel">Google Pixel</option>
+                            <option value="japanese">Japanese Phones</option>
+                            <option value="huawei">Huawei</option>
+                            <option value="vivo">Vivo</option>
+                            <option value="realme">Realme</option>
+                            <option value="oneplus">OnePlus</option>
+                            <option value="oppo">Oppo</option>
+                            <option value="sony">Sony</option>
+                            <option value="aquos">Aquos</option>
+                            <option value="arrows">Arrows</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Storage</label>
+                        <input type="text" class="form-control" name="storage" placeholder="e.g., 256GB">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>RAM</label>
+                        <input type="text" class="form-control" name="ram" placeholder="e.g., 8GB">
+                    </div>
+                    <div class="form-group">
+                        <label>Camera</label>
+                        <input type="text" class="form-control" name="camera" placeholder="e.g., 48MP">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Battery</label>
+                        <input type="text" class="form-control" name="battery" placeholder="e.g., 5000mAh">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity *</label>
+                        <input type="number" class="form-control" name="stock" required min="0">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (UGX) *</label>
+                        <input type="number" class="form-control" name="price_ugx" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Price (USD) *</label>
+                        <input type="number" class="form-control" name="price_usd" required min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Price (AED) *</label>
+                        <input type="number" class="form-control" name="price_aed" required min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" name="description" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Product Image *</label>
+                    <div style="display: flex; gap: 10px; align-items: flex-end;">
+                        <div style="flex: 1;">
+                            <input type="url" class="form-control" name="image" id="imageUrl" placeholder="https://example.com/image.jpg or upload below">
+                        </div>
+                        <button type="button" class="btn-admin btn-admin-primary" onclick="document.getElementById('imageUpload').click()">
+                            <i class="fas fa-upload"></i> Upload Image
+                        </button>
+                    </div>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    <div id="imagePreview" style="margin-top: 10px; display: none;">
+                        <img id="previewImg" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 2px solid var(--border);">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Additional Images (Optional)</label>
+                    <button type="button" class="btn-admin btn-admin-primary" onclick="document.getElementById('additionalImages').click()">
+                        <i class="fas fa-images"></i> Upload Multiple Images
+                    </button>
+                    <input type="file" id="additionalImages" accept="image/*" multiple style="display: none;" onchange="handleAdditionalImages(event)">
+                    <div id="additionalPreview" style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;">
+                    </div>
+                    <input type="hidden" name="photos" id="photosData">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Condition *</label>
+                        <select class="form-control" name="condition" required>
+                            <option value="new">New</option>
+                            <option value="used">Used</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Badge</label>
+                        <select class="form-control" name="badge">
+                            <option value="">No Badge</option>
+                            <option value="NEW">New</option>
+                            <option value="HOT">Hot</option>
+                            <option value="POPULAR">Popular</option>
+                            <option value="PREMIUM">Premium</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <input type="number" class="form-control" name="rating" min="0" max="5" step="0.1" value="4.5">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-admin btn-admin-success">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </form>
+        </div>
+        
+        <!-- Stock Management Section -->
+        <div id="stock" class="admin-section">
+            <h2><i class="fas fa-warehouse"></i> Stock Management</h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <div>Update stock quantities for your products. Products with 0 stock will be marked as "Out of Stock".</div>
+            </div>
+            
+            <div class="product-list" id="stockList">
+                <!-- Stock items will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Logo Settings Section -->
+        <div id="logo" class="admin-section">
+            <h2><i class="fas fa-image"></i> Logo Settings</h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <div>Upload your store logo. Recommended size: 200x200 pixels. Supported formats: JPG, PNG, GIF.</div>
+            </div>
+            
+            <div class="logo-upload-area" onclick="document.getElementById('logoInput').click()">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 48px; color: var(--accent-color); margin-bottom: 15px;"></i>
+                <p style="font-size: 16px; font-weight: 600;">Click to upload logo</p>
+                <p style="font-size: 12px; color: var(--text-light);">or drag and drop your image here</p>
+                <input type="file" id="logoInput" accept="image/*" style="display: none;" onchange="uploadLogo(event)">
+            </div>
+            
+            <div class="logo-preview" id="logoPreview">
+                <i class="fas fa-mobile-alt" style="font-size: 60px; color: var(--accent-color); line-height: 150px;"></i>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn-admin btn-admin-danger" onclick="removeLogo()">
+                    <i class="fas fa-trash"></i> Remove Logo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Change Password Section -->
+        <div id="change-password" class="admin-section">
+            <h2><i class="fas fa-key"></i> Change Admin Password</h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <div>Change your admin password for security. Make sure to remember your new password!</div>
+            </div>
+            
+            <form id="changePasswordForm" onsubmit="changeAdminPassword(event)">
+                <div class="form-group">
+                    <label>Current Password *</label>
+                    <input type="password" class="form-control" id="currentPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>New Password *</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm New Password *</label>
+                    <input type="password" class="form-control" id="confirmPassword" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn-admin btn-admin-success">
+                    <i class="fas fa-save"></i> Change Password
+                </button>
+            </form>
+        </div>
+        
+        <!-- Delivery Settings Section -->
+        <div id="delivery-settings" class="admin-section">
+            <h2><i class="fas fa-truck"></i> Delivery Settings</h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <div>Set delivery times and prices for different locations.</div>
+            </div>
+            
+            <form id="deliverySettingsForm" onsubmit="saveDeliverySettings(event)">
+                <h3>Uganda Delivery</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Delivery Time</label>
+                        <input type="text" class="form-control" name="uganda_time" value="4 to 5 days">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Price (UGX)</label>
+                        <input type="number" class="form-control" name="uganda_price" value="0" min="0">
+                    </div>
+                </div>
+                
+                <h3>UAE Delivery</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Delivery Time</label>
+                        <input type="text" class="form-control" name="uae_time" value="24 hours">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Price (AED)</label>
+                        <input type="number" class="form-control" name="uae_price" value="0" min="0">
+                    </div>
+                </div>
+                
+                <h3>Payment Information</h3>
+                <div class="form-group">
+                    <label>Payment Message</label>
+                    <textarea class="form-control" name="payment_message" rows="10">Hello, our online payments are down due to technical issues but our team are working hand in hands to solve the problems.
+
+You can make payments using below information to confirm your delivery products in time:
+
+Mobile Money (Uganda):
+0705006440 / 0778273022
+Names: Ahimbisibwe Oribani
+
+Bank Transfer:
+Bank Name: Masreq
+Account Number: 015973831
+IBAN: AE60330000019101916428
+Account Name: Ahimbisibwe Oribani</textarea>
+                </div>
+                
+                <button type="submit" class="btn-admin btn-admin-success">
+                    <i class="fas fa-save"></i> Save Delivery Settings
+                </button>
+            </form>
+        </div>
+        
+        <!-- Import/Export Section -->
+        <div id="import-export" class="admin-section">
+            <h2><i class="fas fa-file-import"></i> Import/Export Products</h2>
+            
+            <div class="form-row">
+                <div>
+                    <h3>Export Products</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Download all products as JSON file for backup or transfer.</p>
+                    <button class="btn-admin btn-admin-primary" onclick="exportProducts()">
+                        <i class="fas fa-download"></i> Export Products (JSON)
+                    </button>
+                </div>
+                
+                <div>
+                    <h3>Import Products</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Upload a JSON file to import products. This will add to existing products.</p>
+                    <input type="file" id="importInput" accept=".json" style="display: none;" onchange="importProducts(event)">
+                    <button class="btn-admin btn-admin-success" onclick="document.getElementById('importInput').click()">
+                        <i class="fas fa-upload"></i> Import Products (JSON)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

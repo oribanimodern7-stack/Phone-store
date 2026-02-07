@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Order - Malcom and Markson Phone Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .order-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .order-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .order-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .product-summary {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .product-summary-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .product-summary-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #f8f8f8;
+        }
+        
+        .product-summary-info {
+            flex: 1;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payment-notice {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-notice h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .payment-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .payment-details p {
+            margin: 8px 0;
+        }
+        
+        .delivery-info {
+            background: #e7f3ff;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .delivery-info h4 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+        
+        .location-btn {
+            background: #4caf50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .location-btn:hover {
+            background: #45a049;
+        }
+        
+        .submit-order-btn {
+            background: #25d366;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-order-btn:hover {
+            background: #1fb855;
+        }
+    .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .nav-btn-home {
+            background: #232f3e;
+        }
+        
+        .nav-btn-home:hover {
+            background: #131921;
+        }
+        
+        .nav-btn-shop {
+            background: #ff9900;
+        }
+        
+        .nav-btn-shop:hover {
+            background: #e88b00;
+        }
+        
+        .nav-btn-cart {
+            background: #2196f3;
+        }
+        
+        .nav-btn-cart:hover {
+            background: #1976d2;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="order-container">
+        <div class="order-card">
+            <!-- Navigation Buttons -->
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn nav-btn-home">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+                <a href="index.html" class="nav-btn nav-btn-shop">
+                    <i class="fas fa-shopping-bag"></i>
+                    Continue Shopping
+                </a>
+                <button onclick="window.history.back()" class="nav-btn nav-btn-cart">
+                    <i class="fas fa-arrow-left"></i>
+                    Go Back
+                </button>
+            </div>
+            
+            <div class="order-header">
+                <h1>Complete Your Order</h1>
+                <p>Fill in your details to complete the order via WhatsApp</p>
+            </div>
+            
+            <!-- Product Summary -->
+            <div class="product-summary" id="productSummary">
+                <!-- Products will be loaded here -->
+            </div>
+            
+            <!-- Customer Information Form -->
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Your Information</h3>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" class="form-control" id="customerName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel" class="form-control" id="customerPhone" required placeholder="+256 or +971">
+                    </div>
+                </div>
+                
+                <!-- Location -->
+                <div class="form-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Delivery Location</h3>
+                    <div class="form-group">
+                        <label>Delivery Address *</label>
+                        <textarea class="form-control" id="deliveryAddress" rows="3" required placeholder="Enter your full delivery address"></textarea>
+                    </div>
+                    <button type="button" class="location-btn" onclick="getLocation()">
+                        <i class="fas fa-location-arrow"></i>
+                        Get My Current Location
+                    </button>
+                    <input type="hidden" id="googleLocation">
+                    <p id="locationStatus" style="margin-top: 10px; font-size: 12px; color: #666;"></p>
+                </div>
+                
+                <!-- Payment Information -->
+                <div class="payment-notice">
+                    <h4><i class="fas fa-info-circle"></i> Payment Information</h4>
+                    <p id="paymentMessage">Loading payment information...</p>
+                    <p style="margin-top: 15px; font-weight: 600; color: #333;">You can make payments using below information to confirm your delivery products in time:</p>
+                    <div class="payment-details" id="paymentDetails">
+                        <!-- Payment details will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Delivery Information -->
+                <div class="delivery-info">
+                    <h4><i class="fas fa-truck"></i> Delivery Information</h4>
+                    <div id="deliveryTimes">
+                        <!-- Delivery times will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="submit-order-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    Complete Order via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        let orderProduct = null;
+        let userLocation = null;
+        
+        // Load order details from URL or localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderDetails();
+            loadDeliverySettings();
+            loadCustomerInfo();
+        });
+        
+        // Load customer info if logged in
+        function loadCustomerInfo() {
+            const customer = JSON.parse(localStorage.getItem('customer_account') || 'null');
+            if (customer) {
+                document.getElementById('customerName').value = customer.name;
+                document.getElementById('customerPhone').value = customer.phone;
+                if (customer.address) {
+                    document.getElementById('deliveryAddress').value = customer.address;
+                }
+            }
+        }
+        
+        // Load order details
+        function loadOrderDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            
+            if (productId) {
+                // Single product order
+                fetch('products.js')
+                    .then(response => response.text())
+                    .then(text => {
+                        eval(text);
+                        orderProduct = products.find(p => p.id === productId);
+                        displayProductSummary([orderProduct]);
+                    });
+            } else {
+                // Cart checkout
+                const cart = JSON.parse(localStorage.getItem('mmstore_cart') || '[]');
+                displayProductSummary(cart);
+            }
+        }
+        
+        // Display product summary
+        function displayProductSummary(items) {
+            const summary = document.getElementById('productSummary');
+            let total = 0;
+            
+            const html = items.map(item => {
+                const price = item.pricing?.ugx || item.price || 0;
+                const quantity = item.quantity || 1;
+                const itemTotal = price * quantity;
+                total += itemTotal;
+                
+                return `
+                    <div class="product-summary-item">
+                        <img src="${item.image}" alt="${item.name}" class="product-summary-image">
+                        <div class="product-summary-info">
+                            <h4>${item.name}</h4>
+                            <p>Quantity: ${quantity}</p>
+                            <p style="color: #b12704; font-weight: bold;">${formatPrice(itemTotal)} UGX</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            summary.innerHTML = html + `
+                <div style="border-top: 2px solid #ddd; padding-top: 15px; margin-top: 15px;">
+                    <h3 style="text-align: right;">Total: ${formatPrice(total)} UGX</h3>
+                </div>
+            `;
+        }
+        
+        // Load delivery settings
+        function loadDeliverySettings() {
+            const settings = localStorage.getItem('delivery_settings');
+            if (settings) {
+                const data = JSON.parse(settings);
+                
+                // Payment message
+                document.getElementById('paymentMessage').textContent = data.paymentMessage.split('\n')[0];
+                document.getElementById('paymentDetails').innerHTML = `
+                    <p><strong>Mobile Money (Uganda):</strong></p>
+                    <p>0705006440 / 0778273022</p>
+                    <p>Names: Ahimbisibwe Oribani</p>
+                    <br>
+                    <p><strong>Bank Transfer:</strong></p>
+                    <p>Bank Name: Masreq</p>
+                    <p>Account Number: 015973831</p>
+                    <p>IBAN: AE60330000019101916428</p>
+                    <p>Account Name: Ahimbisibwe Oribani</p>
+                `;
+                
+                // Delivery times
+                document.getElementById('deliveryTimes').innerHTML = `
+                    <p><strong>Uganda:</strong> ${data.uganda.time} (Delivery: ${data.uganda.price} UGX)</p>
+                    <p><strong>UAE:</strong> ${data.uae.time} (Delivery: ${data.uae.price} AED)</p>
+                `;
+            } else {
+                // Default values
+                document.getElementById('paymentMessage').textContent = 'Hello, our online payments are down due to technical issues but our team are working hand in hands to solve the problems.';
+                document.getElementById('paymentDetails').innerHTML = `
+                    <p><strong>Mobile Money (Uganda):</strong></p>
+                    <p>0705006440 / 0778273022</p>
+                    <p>Names: Ahimbisibwe Oribani</p>
+                    <br>
+                    <p><strong>Bank Transfer:</strong></p>
+                    <p>Bank Name: Masreq</p>
+                    <p>Account Number: 015973831</p>
+                    <p>IBAN: AE60330000019101916428</p>
+                    <p>Account Name: Ahimbisibwe Oribani</p>
+                `;
+                document.getElementById('deliveryTimes').innerHTML = `
+                    <p><strong>Uganda:</strong> 4 to 5 days</p>
+                    <p><strong>UAE:</strong> 24 hours</p>
+                `;
+            }
+        }
+        
+        // Get user location
+        function getLocation() {
+            const status = document.getElementById('locationStatus');
+            const addressField = document.getElementById('deliveryAddress');
+            const locationBtn = event.target;
+            
+            // Disable button during processing
+            locationBtn.disabled = true;
+            locationBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting Location...';
+            status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Requesting location access...';
+            
+            // Check if geolocation is supported
+            if (!navigator.geolocation) {
+                status.innerHTML = '<i class="fas fa-exclamation-circle" style="color: red;"></i> Geolocation is not supported by your browser. Please enter address manually.';
+                locationBtn.disabled = false;
+                locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Get My Current Location';
+                return;
+            }
+            
+            // Check if we're on HTTPS (required for geolocation on most browsers)
+            if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+                status.innerHTML = '<i class="fas fa-exclamation-circle" style="color: orange;"></i> Location access requires HTTPS. Please enter address manually.';
+                locationBtn.disabled = false;
+                locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Get My Current Location';
+                return;
+            }
+            
+            // Request location with high accuracy
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const accuracy = position.coords.accuracy;
+                    userLocation = { lat, lng };
+                    
+                    // Create Google Maps link
+                    const googleMapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
+                    document.getElementById('googleLocation').value = googleMapsLink;
+                    
+                    // Auto-fill address with coordinates
+                    addressField.value = `Latitude: ${lat.toFixed(6)}, Longitude: ${lng.toFixed(6)}`;
+                    
+                    status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting address details...';
+                    
+                    // Try to get address from coordinates using reverse geocoding
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
+                        headers: {
+                            'User-Agent': 'M&M Phone Store App'
+                        }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.display_name) {
+                                addressField.value = data.display_name;
+                                status.innerHTML = `<i class="fas fa-check-circle" style="color: green;"></i> Location captured! (Accuracy: ${Math.round(accuracy)}m) <a href="${googleMapsLink}" target="_blank" style="color: #2196f3; text-decoration: underline;">View on Google Maps</a>`;
+                            } else {
+                                status.innerHTML = `<i class="fas fa-check-circle" style="color: green;"></i> Location captured! <a href="${googleMapsLink}" target="_blank" style="color: #2196f3; text-decoration: underline;">View on Google Maps</a>`;
+                            }
+                        })
+                        .catch(() => {
+                            // Keep coordinates if reverse geocoding fails
+                            status.innerHTML = `<i class="fas fa-check-circle" style="color: green;"></i> Location captured! <a href="${googleMapsLink}" target="_blank" style="color: #2196f3; text-decoration: underline;">View on Google Maps</a>`;
+                        })
+                        .finally(() => {
+                            locationBtn.disabled = false;
+                            locationBtn.innerHTML = '<i class="fas fa-check"></i> Location Captured';
+                        });
+                },
+                function(error) {
+                    let errorMsg = 'Could not get location. ';
+                    let helpText = '';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg += 'Location access was denied.';
+                            helpText = '<br><small>To enable: Go to your browser settings → Site permissions → Location → Allow</small>';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg += 'Location information is unavailable.';
+                            helpText = '<br><small>Please check your device GPS settings and try again.</small>';
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg += 'Location request timed out.';
+                            helpText = '<br><small>Please try again or enter address manually.</small>';
+                            break;
+                        default:
+                            errorMsg += 'An unknown error occurred.';
+                            helpText = '<br><small>Please enter your address manually.</small>';
+                    }
+                    
+                    status.innerHTML = `<i class="fas fa-exclamation-circle" style="color: red;"></i> ${errorMsg}${helpText}`;
+                    locationBtn.disabled = false;
+                    locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Try Again';
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        }
+        
+        // Submit order
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('deliveryAddress').value;
+            const location = document.getElementById('googleLocation').value;
+            
+            // Get cart or single product
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            
+            let items = [];
+            if (productId && orderProduct) {
+                items = [orderProduct];
+            } else {
+                items = JSON.parse(localStorage.getItem('mmstore_cart') || '[]');
+            }
+            
+            // Build WhatsApp message
+            let message = `*NEW ORDER*\n\n`;
+            message += `*Customer Details:*\n`;
+            message += `Name: ${name}\n`;
+            message += `Phone: ${phone}\n`;
+            message += `Address: ${address}\n`;
+            if (location) {
+                message += `Location: ${location}\n`;
+            }
+            message += `\n*Order Details:*\n`;
+            
+            let total = 0;
+            items.forEach((item, index) => {
+                const price = item.pricing?.ugx || item.price || 0;
+                const quantity = item.quantity || 1;
+                const itemTotal = price * quantity;
+                total += itemTotal;
+                
+                message += `\n${index + 1}. ${item.name}\n`;
+                message += `   Quantity: ${quantity}\n`;
+                message += `   Price: ${formatPrice(price)} UGX\n`;
+                message += `   Subtotal: ${formatPrice(itemTotal)} UGX\n`;
+            });
+            
+            message += `\n*Total: ${formatPrice(total)} UGX*\n`;
+            message += `\nPlease confirm this order and provide payment details.`;
+            
+            // Send to WhatsApp
+            const whatsappUrl = `https://wa.me/256705006440?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Clear cart if it was a cart checkout
+            if (!productId) {
+                localStorage.removeItem('mmstore_cart');
+            }
+            
+            // Redirect back to store after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+        
+        // Format price
+        function formatPrice(price) {
+            return new Intl.NumberFormat('en-UG').format(price);
+        }
+    </script>
+</body>
+</html>

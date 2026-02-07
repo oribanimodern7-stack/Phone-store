@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Malcom and Markson Phone Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .account-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .account-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .account-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .account-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .account-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .account-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: #f0f0f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .account-tab.active {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .account-form {
+            display: none;
+        }
+        
+        .account-form.active {
+            display: block;
+        }
+        
+        .account-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .account-info h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .account-info p {
+            margin: 8px 0;
+        }
+        
+        .btn-logout {
+            background: #f44336;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .btn-logout:hover {
+            background: #d32f2f;
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="account-container">
+        <div class="account-card">
+            <div class="account-header">
+                <h1><i class="fas fa-user-circle"></i> My Account</h1>
+                <p>Login or create an account</p>
+            </div>
+            
+            <!-- Not Logged In View -->
+            <div id="notLoggedIn">
+                <div class="account-tabs">
+                    <button class="account-tab active" onclick="switchAccountTab('login')">Login</button>
+                    <button class="account-tab" onclick="switchAccountTab('register')">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="account-form active" onsubmit="customerLogin(event)">
+                    <div class="form-group">
+                        <label>Email or Phone *</label>
+                        <input type="text" class="form-control" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn-admin btn-admin-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="account-form" onsubmit="customerRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" class="form-control" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" class="form-control" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" class="form-control" id="regPhone" required placeholder="+256 or +971">
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" class="form-control" id="regPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password *</label>
+                        <input type="password" class="form-control" id="regConfirmPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <textarea class="form-control" id="regAddress" rows="3" placeholder="Optional - can be added later"></textarea>
+                    </div>
+                    <button type="submit" class="btn-admin btn-admin-success" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Logged In View -->
+            <div id="loggedIn" style="display: none;">
+                <div class="account-info">
+                    <h3>Account Information</h3>
+                    <p><strong>Name:</strong> <span id="accountName"></span></p>
+                    <p><strong>Email:</strong> <span id="accountEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="accountPhone"></span></p>
+                    <p><strong>Address:</strong> <span id="accountAddress"></span></p>
+                </div>
+                
+                <form id="updateAccountForm" onsubmit="updateAccount(event)">
+                    <h3>Update Information</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" id="updateName">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" class="form-control" id="updatePhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <textarea class="form-control" id="updateAddress" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-admin btn-admin-primary" style="width: 100%; margin-bottom: 10px;">
+                        <i class="fas fa-save"></i> Update Information
+                    </button>
+                </form>
+                
+                <form id="changePasswordForm" onsubmit="changeCustomerPassword(event)" style="margin-top: 20px;">
+                    <h3>Change Password</h3>
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" class="form-control" id="currentPass" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" class="form-control" id="newPass" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" class="form-control" id="confirmPass" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-admin btn-admin-primary" style="width: 100%; margin-bottom: 10px;">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </form>
+                
+                <button class="btn-logout" onclick="customerLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" style="color: var(--primary-color);">
+                        <i class="fas fa-arrow-left"></i> Back to Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if customer is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            checkCustomerLogin();
+        });
+        
+        function checkCustomerLogin() {
+            const customer = JSON.parse(localStorage.getItem('customer_account') || 'null');
+            if (customer) {
+                showLoggedIn(customer);
+            }
+        }
+        
+        function switchAccountTab(tab) {
+            document.querySelectorAll('.account-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.account-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.querySelectorAll('.account-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelectorAll('.account-tab')[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+        
+        function customerLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Get all registered customers
+            const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+            const customer = customers.find(c => 
+                (c.email === email || c.phone === email) && c.password === password
+            );
+            
+            if (customer) {
+                localStorage.setItem('customer_account', JSON.stringify(customer));
+                showLoggedIn(customer);
+                alert('Login successful!');
+            } else {
+                alert('Invalid email/phone or password!');
+            }
+        }
+        
+        function customerRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const address = document.getElementById('regAddress').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Check if email already exists
+            const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+            if (customers.find(c => c.email === email)) {
+                alert('Email already registered!');
+                return;
+            }
+            
+            // Create new customer
+            const newCustomer = {
+                id: Date.now(),
+                name,
+                email,
+                phone,
+                password,
+                address,
+                createdAt: new Date().toISOString()
+            };
+            
+            customers.push(newCustomer);
+            localStorage.setItem('customers', JSON.stringify(customers));
+            localStorage.setItem('customer_account', JSON.stringify(newCustomer));
+            
+            showLoggedIn(newCustomer);
+            alert('Account created successfully!');
+        }
+        
+        function showLoggedIn(customer) {
+            document.getElementById('notLoggedIn').style.display = 'none';
+            document.getElementById('loggedIn').style.display = 'block';
+            
+            document.getElementById('accountName').textContent = customer.name;
+            document.getElementById('accountEmail').textContent = customer.email;
+            document.getElementById('accountPhone').textContent = customer.phone;
+            document.getElementById('accountAddress').textContent = customer.address || 'Not provided';
+            
+            document.getElementById('updateName').value = customer.name;
+            document.getElementById('updatePhone').value = customer.phone;
+            document.getElementById('updateAddress').value = customer.address || '';
+        }
+        
+        function updateAccount(event) {
+            event.preventDefault();
+            
+            const customer = JSON.parse(localStorage.getItem('customer_account'));
+            const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+            
+            customer.name = document.getElementById('updateName').value;
+            customer.phone = document.getElementById('updatePhone').value;
+            customer.address = document.getElementById('updateAddress').value;
+            
+            // Update in customers array
+            const index = customers.findIndex(c => c.id === customer.id);
+            if (index !== -1) {
+                customers[index] = customer;
+                localStorage.setItem('customers', JSON.stringify(customers));
+            }
+            
+            localStorage.setItem('customer_account', JSON.stringify(customer));
+            showLoggedIn(customer);
+            alert('Account updated successfully!');
+        }
+        
+        function changeCustomerPassword(event) {
+            event.preventDefault();
+            
+            const customer = JSON.parse(localStorage.getItem('customer_account'));
+            const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+            
+            const currentPass = document.getElementById('currentPass').value;
+            const newPass = document.getElementById('newPass').value;
+            const confirmPass = document.getElementById('confirmPass').value;
+            
+            if (currentPass !== customer.password) {
+                alert('Current password is incorrect!');
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                alert('New passwords do not match!');
+                return;
+            }
+            
+            customer.password = newPass;
+            
+            // Update in customers array
+            const index = customers.findIndex(c => c.id === customer.id);
+            if (index !== -1) {
+                customers[index] = customer;
+                localStorage.setItem('customers', JSON.stringify(customers));
+            }
+            
+            localStorage.setItem('customer_account', JSON.stringify(customer));
+            alert('Password changed successfully!');
+            document.getElementById('changePasswordForm').reset();
+        }
+        
+        function customerLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('customer_account');
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
